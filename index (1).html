@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HealthyMe – Health & Nutrition Awareness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4fbf7;--card:#fff;--ink:#0e3b2c;--mut:#55756a;--mint:#cdf1de;--soft:#e8f8ef;--g:#1c7a55;--line:#d4e8dd;--btn:#1c7a55;--sh:0 6px 20px rgba(14,59,44,.08);--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a14;--card:#12271e;--ink:#e3f5eb;--mut:#9dbdad;--mint:#1f4d3a;--soft:#183528;--g:#5fd9a2;--line:#24473a;--btn:#23895f;--sh:0 6px 20px rgba(0,0,0,.35);--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a14;--card:#12271e;--ink:#e3f5eb;--mut:#9dbdad;--mint:#1f4d3a;--soft:#183528;--g:#5fd9a2;--line:#24473a;--btn:#23895f;--sh:0 6px 20px rgba(0,0,0,.35);--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:12}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:clamp(1.4rem,4vw,2rem)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}.narrow{max-width:680px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{flex-wrap:wrap;padding-block:6px;min-height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 22px Fraunces,serif;color:var(--g);text-decoration:none}
+nav a{margin-left:2px;padding:8px 6px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+nav a.on,nav a:hover{background:var(--mint)}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 26px;font:700 16px Nunito,sans-serif;background:var(--btn);color:#fff;cursor:pointer;text-decoration:none;min-height:46px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.hero{display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:center;padding:44px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0}.hero svg{max-width:260px;margin:0 auto}}
+.sec{padding:20px 0}.mut{color:var(--mut)}.big{font-size:1.1rem}
+.tip{background:var(--mint);border-radius:20px;padding:22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ic{font-size:34px}
+label{display:block;margin:14px 0 4px;font-weight:700}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Nunito,sans-serif}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{background:var(--mint);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Nunito,sans-serif;cursor:pointer;min-height:50px;transition:.15s}
+.opt:hover{border-color:var(--g)}.opt.sel{background:var(--mint);border-color:var(--g)}
+.err{color:var(--bad);font-weight:700;margin:10px 0;min-height:1px}
+.notice{background:var(--soft);border:1px dashed var(--g);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:16px}
+.ring{text-align:center;font-weight:700;font-size:14px;margin:0 auto}.ring svg{width:100%;display:block}
+@keyframes draw{from{stroke-dashoffset:264}}.fg{animation:draw 1s ease-out}
+.rings{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:18px 0}
+.stat b{display:block;font:700 30px Fraunces,serif;color:var(--g)}
+.tbl{overflow-x:auto;border-radius:14px}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--soft)}
+.lnk{background:none;border:0;color:var(--g);font:700 14px Nunito,sans-serif;cursor:pointer;padding:0;text-align:left}
+.tools{display:grid;gap:10px;grid-template-columns:2fr 1fr auto auto;margin:16px 0}
+@media(max-width:700px){.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}}
+.bl{display:grid;grid-template-columns:130px 1fr 36px;gap:8px;align-items:center;font-size:14px}
+ul.s{padding-left:18px}ul.s li{margin:12px 0}
+footer{margin-top:40px;padding:24px 0;background:var(--mint);font-size:14px;text-align:center}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.np{display:none!important}body::before{display:none}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="#home">🌿 HealthyMe</a>
+<nav><a href="#home" data-r="home">Home</a><a href="#about" data-r="about">About</a><a href="#quiz" data-r="quiz">Quiz</a><a href="#results" data-r="results">Results</a><a href="#admin" data-r="admin">Admin</a></nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap">HealthyMe is an educational health awareness tool, not a medical diagnosis. Talk to a doctor about personal health concerns.<br>© 2026 HealthyMe – college project demo</div></footer>
+<script>
+// PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES
+const API="";
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Food & Nutrition','Exercise & Activity','Water & Hydration','Sleep Habits','Hygiene & Lifestyle'];
+// Each question: [category index, text, options, points per option (0-3, equal weight)]
+const Q=[
+[0,'How many servings of fruit and vegetables do you eat on a typical day?',['Five or more','Three to four','One to two','Almost none'],[3,2,1,0]],
+[0,'How often do you eat fried or fast food?',['Daily','A few times a week','About once a week','Rarely or never'],[0,1,2,3]],
+[0,'How often do you skip breakfast?',['Most days','Sometimes','Rarely','Never'],[0,1,2,3]],
+[1,'How many days a week do you exercise or play sport for 30 minutes or more?',['Five or more','Three to four','One to two','None'],[3,2,1,0]],
+[1,'How many hours a day do you sit, including study and screen time?',['Under 4 hours','4 to 6 hours','7 to 9 hours','10 hours or more'],[3,2,1,0]],
+[1,'How often do you walk, cycle or take the stairs instead of a lift or vehicle?',['Rarely','Sometimes','Often','Almost always'],[0,1,2,3]],
+[2,'How many glasses of water do you drink in a day?',['Fewer than 3','3 to 5','6 to 7','8 or more'],[0,1,2,3]],
+[2,'How often do you drink soda or other sugary drinks?',['Daily','Several times a week','Occasionally','Almost never'],[0,1,2,3]],
+[2,'Do you drink water before you feel very thirsty?',['Only when very thirsty','Sometimes','Often','Always'],[0,1,2,3]],
+[3,'How many hours do you sleep on a typical night?',['Under 5','5 to 6','7 to 9','More than 9'],[0,1,3,2]],
+[3,'Do you go to bed and wake up at about the same time each day?',['Always','Mostly','Sometimes','Never'],[3,2,1,0]],
+[3,'How often do you use your phone in the 30 minutes before sleep?',['Rarely','Some nights','Most nights','Every night'],[3,2,1,0]],
+[4,'How often do you wash your hands before meals and after using the toilet?',['Always','Usually','Sometimes','Rarely'],[3,2,1,0]],
+[4,'How often do you brush your teeth?',['Rarely','A few times a week','Once a day','Twice a day'],[0,1,2,3]],
+[4,'How often do you take short breaks to relax or manage stress?',['Never','Rarely','Several times a week','Daily'],[0,1,2,3]]];
+const TIPC=[['Add one fruit or vegetable to every meal and swap one fried snack for fruit or nuts.','Your eating habits look balanced. Keep your plates colourful and your meals regular.'],
+['Start with a 15-minute daily walk and stand up and stretch every hour.','You stay active. Keep mixing cardio, strength and stretching.'],
+['Keep a bottle within reach and sip through the day. Swap one sugary drink for water.','You hydrate well. Keep water close, especially in hot weather.'],
+['Pick a fixed bedtime and wake time, and put your phone away 30 minutes before bed.','Your sleep routine is strong. Protect it on weekends too.'],
+['Wash hands before meals and set aside a few minutes of calm time each day.','Your hygiene and stress habits are good. Keep them steady.']];
+const TIPS=['Drink a glass of water when you wake up, before tea or coffee.','Fill half your plate with vegetables at lunch and dinner.','Stand up and stretch for two minutes every hour you sit.','Keep screens away for the last 30 minutes before bed.','Wash your hands for 20 seconds before you eat.','Take a 15-minute walk after a meal.','Swap one sugary drink today for plain or lemon water.'];
+// Local copy keeps only THIS participant's own last result on their own device. The shared database (DB) is the real record.
+const Store={k:'healthyme_results',
+all(){try{return JSON.parse(localStorage.getItem(this.k)||'[]')}catch(e){return[]}},
+add(r){try{const a=this.all();a.push(r);localStorage.setItem(this.k,JSON.stringify(a));localStorage.setItem('healthyme_last',r.id);return true}catch(e){return false}},
+last(){try{return localStorage.getItem('healthyme_last')}catch(e){return null}}};
+let S=null,lastR=null,sel=null,tipN=Math.floor(Date.now()/864e5)%TIPS.length;
+async function api(body){if(!API)throw new Error('API not set');const res=await fetch(API,body?{method:'POST',body:JSON.stringify(body)}:undefined);const j=await res.json();if(!j.ok)throw new Error(j.error||'failed');return j}
+const DB={async submit(r){try{await api({action:'submit',id:r.id,name:r.name,age:r.age,total:r.total,cat:r.cat,answers:r.answers});return true}catch(e){return false}}};
+const level=t=>t>=80?'Healthy Habits':t>=60?'Good Habits, Room for Improvement':t>=40?'Habits Need Attention':'Focus on Building Healthier Habits';
+function score(ans){const c=[0,0,0,0,0];ans.forEach((a,i)=>c[Q[i][0]]+=Q[i][3][a]);return{cat:c.map(s=>Math.round(s/9*100)),total:Math.round(c.reduce((a,b)=>a+b)/45*100)}}
+const ring=(p,l,w)=>`<div class="ring" style="width:${w}px"><svg viewBox="0 0 100 100" role="img" aria-label="${l}: ${p} out of 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="fg" cx="50" cy="50" r="42" fill="none" stroke="var(--g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${264*(1-p/100)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${p}</text></svg>${l}</div>`;
+const bars=cat=>cat.map((p,i)=>`<div class="bl"><span>${CATS[i]}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}</b></div>`).join('');
+const fmt=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+
+function home(){app.innerHTML=`<div class="wrap"><section class="hero"><div><h1>Build Better Habits, Build a Healthier Life.</h1><p class="big mut">HealthyMe helps you notice everyday habits around food, movement, water and sleep, then gives simple, practical ideas to improve them. Take the 15-question quiz and get your habit score in about three minutes.</p><a class="btn" href="#quiz">Start Quiz</a></div>
+<svg viewBox="0 0 320 300" aria-hidden="true"><circle cx="160" cy="150" r="130" fill="var(--mint)"/><path d="M160 232C88 212 78 130 160 58c82 72 72 154 0 174z" fill="var(--g)"/><path d="M160 84v146" stroke="var(--mint)" stroke-width="5"/><path d="M236 86c22 32 22 52 0 62-22-10-22-30 0-62z" fill="#4fb8e0"/><circle cx="92" cy="226" r="22" fill="#f4a93b"/></svg></section>
+<section class="sec"><h2>Four pillars of everyday health</h2><div class="grid">
+<div class="card"><div class="ic">🥗</div><h3>Nutrition</h3><p class="mut">Eat fruit, vegetables, whole grains and protein, and go easy on fried and sugary food.</p></div>
+<div class="card"><div class="ic">🏃</div><h3>Exercise</h3><p class="mut">Aim for 30 minutes of movement on most days. Walking counts.</p></div>
+<div class="card"><div class="ic">💧</div><h3>Hydration</h3><p class="mut">Sip water through the day, about 6 to 8 glasses for most adults, more in heat.</p></div>
+<div class="card"><div class="ic">😴</div><h3>Sleep</h3><p class="mut">Most adults need 7 to 9 hours. A steady schedule matters as much as the hours.</p></div></div></section>
+<section class="sec"><div class="tip"><div><h3>Today’s health tip</h3><div id="tp" class="big">${TIPS[tipN]}</div></div><button class="btn alt" id="nt">Show another tip</button></div></section></div>`;
+$('#nt').onclick=()=>{tipN=(tipN+1)%TIPS.length;$('#tp').textContent=TIPS[tipN]}}
+
+function about(){app.innerHTML=`<div class="wrap narrow sec"><div class="card"><h2>About HealthyMe</h2><p>HealthyMe is a health and nutrition awareness project. The quiz asks 15 everyday questions across five areas: food, exercise, hydration, sleep, and hygiene and lifestyle.</p><p>Each question has the same weight. Answers score 0 to 3 points, with healthier habits scoring higher, then totals are scaled to 100 for each category and overall.</p><p class="mut"><b>Please note:</b> this is an educational health awareness assessment, not a medical diagnosis. It cannot replace advice from a qualified health professional.</p><a class="btn" href="#quiz">Start Quiz</a></div></div>`}
+
+function quiz(){if(S&&S.name)return qv();
+app.innerHTML=`<div class="wrap narrow sec"><div class="card"><h2>Before you begin</h2><p class="mut">Tell us who is taking the quiz. It takes about three minutes. <b>Your name, scores and date will be shown to other participants on the Results page.</b> A nickname is fine.</p><label for="nm">Your name</label><input id="nm" maxlength="40" autocomplete="name"><label for="ag">Age range (optional)</label><select id="ag"><option value="">Prefer not to say</option><option>Under 18</option><option>18–25</option><option>26–40</option><option>41–60</option><option>Over 60</option></select><div id="err" class="err" role="alert"></div><button class="btn" id="go">Start Quiz</button></div></div>`;
+const go=()=>{const n=$('#nm').value.trim();if(!n){$('#err').textContent='Please enter your name to start the quiz.';$('#nm').focus();return}S={name:n,age:$('#ag').value,i:0,ans:Array(15).fill(null)};qv()};
+$('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()}}
+
+function qv(msg){const i=S.i,q=Q[i],a=S.ans[i];
+app.innerHTML=`<div class="wrap narrow sec"><div class="card"><div class="row"><b>Question ${i+1} of 15</b><span class="chip">${CATS[q[0]]}</span></div><div class="bar" role="progressbar" aria-valuenow="${i+1}" aria-valuemax="15"><i style="width:${(i+1)/15*100}%"></i></div><h2>${q[1]}</h2>${q[2].map((o,k)=>`<button class="opt${a===k?' sel':''}" data-k="${k}">${o}</button>`).join('')}<div id="err" class="err" role="alert">${msg||''}</div><div class="row"><button class="btn alt" id="pv"${i?'':' disabled'}>Previous</button>${i<14?'<button class="btn" id="nx">Next</button>':'<button class="btn" id="sb">Submit</button>'}</div><p class="mut" style="font-size:14px;margin:12px 0 0">${S.ans.filter(x=>x!==null).length} of 15 answered</p></div></div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;qv()});
+$('#pv').onclick=()=>{S.i--;qv()};
+if($('#nx'))$('#nx').onclick=()=>{S.i++;qv()};
+if($('#sb'))$('#sb').onclick=()=>{const miss=S.ans.map((x,k)=>x===null?k+1:0).filter(Boolean);
+if(miss.length){qv(`Please answer every question before submitting. Missing: ${miss.join(', ')}. <button class="lnk" id="gu">Go to question ${miss[0]}</button>`);$('#gu').onclick=()=>{S.i=miss[0]-1;qv()};return}
+const sc=score(S.ans),r={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:S.name,age:S.age,date:new Date().toISOString(),answers:S.ans,cat:sc.cat,total:sc.total};
+lastR=r;Store.add(r);S=null;const b=$('#sb');b.disabled=true;b.textContent='Sending…';DB.submit(r).then(ok=>{r.sent=ok;location.hash='result'})}}
+
+function sugg(r){return r.cat.map((p,c)=>({p,c})).sort((a,b)=>a.p-b.p).map(({p,c})=>{let x='';if(p<67){const w=Q.map((q,i)=>[q,i]).filter(([q])=>q[0]==c).sort((a,b)=>a[0][3][r.answers[a[1]]]-b[0][3][r.answers[b[1]]])[0][0];x=`<div class="mut">Start here: ${w[1]}</div>`}return`<li><b>${CATS[c]}</b> (${p}/100)<br>${TIPC[c][p<67?0:1]}${x}</li>`}).join('')}
+
+function result(){let r=lastR||Store.all().find(x=>x.id===Store.last());
+if(!r){app.innerHTML=`<div class="wrap narrow sec"><div class="card"><h2>No result yet</h2><p class="mut">Take the quiz to see your habit score.</p><a class="btn" href="#quiz">Start Quiz</a></div></div>`;return}
+const hi=r.cat.indexOf(Math.max(...r.cat)),lo=r.cat.indexOf(Math.min(...r.cat));
+app.innerHTML=`<div class="wrap narrow sec"><div class="card"><h2>Well done, ${esc(r.name)}!</h2><div class="row" style="justify-content:center;text-align:center">${ring(r.total,'Overall score',170)}</div><p style="text-align:center"><b>${r.total}/100 (${r.total}%)</b><br><span class="chip">${level(r.total)}</span></p>
+<h3>Category scores</h3><div class="rings">${r.cat.map((p,i)=>ring(p,CATS[i],110)).join('')}</div>
+<p><b>Strongest category:</b> ${CATS[hi]} (${r.cat[hi]})<br><b>Needs improvement:</b> ${CATS[lo]} (${r.cat[lo]})</p>
+<h3>Your personal suggestions</h3><ul class="s">${sugg(r)}</ul>
+${r.sent===false?'<div class="err" role="alert">Your result could not be sent to the administrator (please check your internet connection and retake the quiz). It is shown here only on your device.</div>':r.sent?'<p class="mut">✓ Your result was sent to the administrator.</p>':''}<div class="notice">This is an educational health awareness assessment, not a medical diagnosis. To save this page, use your browser’s Print or Save as PDF.</div>
+<div class="row np" style="margin-top:18px"><button class="btn" id="rt">Retake Quiz</button><a class="btn alt" href="#home">Back to Home</a></div></div></div>`;
+$('#rt').onclick=()=>{S=null;lastR=null;location.hash='quiz'}}
+
+let unsub=null,rows=[];
+const note=(t,b)=>`<div class="wrap narrow sec"><div class="card"><h2>${t}</h2><p class="mut">${b}</p><a class="btn alt" href="#home">Back to Home</a></div></div>`;
+function admin(){location.hash='dash'}
+
+let key='';
+function dash(msg){if(unsub){unsub();unsub=null}rows=[];
+if(!key){app.innerHTML=`<div class="wrap narrow sec"><div class="card"><h2>Admin login</h2><label for="pw">Admin password</label><input id="pw" type="password"><div class="err" role="alert">${msg||''}</div><button class="btn" id="lg">Open dashboard</button></div></div>`;
+const go=()=>{key=$('#pw').value;if(key)dash()};$('#lg').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};return}
+app.innerHTML=note('Admin dashboard','Loading…');let live=true,timer;
+const load=async()=>{try{const j=await api({action:'admin',key});if(!live)return;rows=j.rows;render()}catch(e){if(!live)return;if(e.message==='password'){key='';return dash('Wrong password.')}if(!$('#tb'))app.innerHTML=note('Could not load results','Check the web app URL and your connection, then reload.')}if(live)timer=setTimeout(load,20000)};
+unsub=()=>{live=false;clearTimeout(timer)};load()}
+
+function render(){if(sel){const r=rows.find(x=>x.id===sel);if(r)return detail(r);sel=null}
+if(!$('#tb'))shell();refresh()}
+
+function shell(){app.innerHTML=`<div class="wrap sec"><div class="row"><h2>Admin dashboard</h2><span class="chip">● Live</span></div>
+<div class="grid" id="st"></div>
+<div class="card" style="margin-top:16px"><h3>Average score by category</h3><div id="cb"></div></div>
+<div class="tools"><input id="sq" placeholder="Search by participant name" aria-label="Search by name"><select id="so" aria-label="Sort"><option value="new">Newest first</option><option value="hi">Highest score</option><option value="lo">Lowest score</option></select><button class="btn alt" id="ex">Export CSV</button><span id="ms" class="mut"></span></div>
+<div class="card" style="padding:8px"><div class="tbl" id="tb"></div></div>
+<p class="mut" style="font-size:14px">Every submission is saved as a row in your Google Sheet, and this page refreshes every 20 seconds.</p></div>`;
+$('#sq').oninput=refresh;$('#so').onchange=refresh;
+$('#tb').onclick=e=>{const t=e.target.closest('[data-id]');if(t){sel=t.dataset.id;render()}};
+$('#ex').onclick=async()=>{const cell=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+const rs=[['Name','Age range','Date','Overall',...CATS,...Q.map((_,i)=>'Q'+(i+1))],...rows.map(r=>[r.name,r.age,r.date,r.total,...r.cat,...r.answers.map((a,i)=>Q[i][2][a])])];
+const csv='\ufeff'+rs.map(r=>r.map(cell).join(',')).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='healthyme-results.csv';a.click();$('#ms').textContent='CSV ready.'}}
+
+function refresh(){const all=rows,n=all.length,avg=n?Math.round(all.reduce((s,r)=>s+r.total,0)/n):0,mx=n?Math.max(...all.map(r=>r.total)):0,ppl=new Set(all.map(r=>r.uid||('n:'+String(r.name).trim().toLowerCase()))).size;
+const cav=CATS.map((_,i)=>n?Math.round(all.reduce((s,r)=>s+r.cat[i],0)/n):0);
+$('#st').innerHTML=`<div class="card stat"><b>${ppl}</b>Total participants</div><div class="card stat"><b>${n}</b>Completed quizzes</div><div class="card stat"><b>${avg}</b>Average score</div><div class="card stat"><b>${mx}</b>Highest score</div>`;
+$('#cb').innerHTML=n?bars(cav):'<p class="mut">No submissions yet. Averages appear after someone completes the quiz.</p>';
+$('#ex').disabled=!n;
+const q=$('#sq').value.trim().toLowerCase(),o=$('#so').value;let l=all.filter(r=>String(r.name).toLowerCase().includes(q));
+l.sort((a,b)=>o==='hi'?b.total-a.total:o==='lo'?a.total-b.total:b.date.localeCompare(a.date));
+$('#tb').innerHTML=l.length?`<table style="min-width:980px"><thead><tr><th>Name</th><th>Date</th><th>Total</th>${CATS.map(c=>`<th>${c.split(' ')[0]}</th>`).join('')}<th>Top recommendation</th></tr></thead><tbody>${l.map(r=>{const lo=r.cat.indexOf(Math.min(...r.cat));return`<tr data-id="${esc(r.id)}"><td><button class="lnk">${esc(r.name)}</button></td><td>${fmt(r.date)}</td><td><b>${r.total}</b></td>${r.cat.map(c=>`<td>${c}</td>`).join('')}<td style="font-size:13px;min-width:220px"><b>${CATS[lo]}:</b> ${TIPC[lo][r.cat[lo]<67?0:1]}</td></tr>`}).join('')}</tbody></table>`:`<p class="mut" style="padding:14px">${n?'No participants match your search.':'No quiz submissions yet.'}</p>`}
+
+function detail(r){app.innerHTML=`<div class="wrap narrow sec"><button class="btn alt" id="bk">Back to dashboard</button><div class="card" style="margin-top:14px"><h2>${esc(r.name)}</h2><p class="mut">${fmt(r.date)}${r.age?' · Age range '+esc(r.age):''}</p>
+<div class="row" style="justify-content:center">${ring(r.total,'Overall score',150)}</div><p style="text-align:center"><span class="chip">${level(r.total)}</span></p>
+<h3>Category scores</h3>${bars(r.cat)}<h3 style="margin-top:20px">Personalized recommendations</h3><ul class="s">${sugg(r)}</ul><h3 style="margin-top:20px">All 15 answers</h3>
+${Q.map((q,i)=>`<p style="margin:10px 0"><b>${i+1}. ${q[1]}</b><br><span class="mut">${CATS[q[0]]}:</span> ${q[2][r.answers[i]]} <span class="chip">${q[3][r.answers[i]]}/3</span></p>`).join('')}</div></div>`;
+$('#bk').onclick=()=>{sel=null;render()}}
+
+async function results(){const show=h=>{if(location.hash==='#results')app.innerHTML=h};
+show(note('All results','Loading…'));
+try{const j=await api();if(location.hash!=='#results')return;const l=j.rows.sort((a,b)=>b.total-a.total);
+show(`<div class="wrap sec"><h2>All participants’ results</h2><p class="mut">${l.length} result${l.length===1?'':'s'}, highest score first.</p><div class="card" style="padding:8px"><div class="tbl">${l.length?`<table><thead><tr><th>Name</th><th>Total</th>${CATS.map(c=>`<th>${c.split(' ')[0]}</th>`).join('')}<th>Date</th></tr></thead><tbody>${l.map(r=>`<tr><td>${esc(r.name)}</td><td><b>${esc(r.total)}</b></td>${r.cat.map(c=>`<td>${esc(c)}</td>`).join('')}<td>${esc(fmt(r.date))}</td></tr>`).join('')}</tbody></table>`:'<p class="mut" style="padding:14px">No results yet.</p>'}</div></div></div>`)}catch(e){show(note('Could not load results','Reload the page and try again.'))}}
+
+const V={home,about,quiz,result,results,admin,dash};
+function route(){const h=location.hash.slice(1)||'home',v=V[h]?h:'home',on={dash:'admin',result:'quiz'}[v]||v;
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===on));if(v!=='dash')sel=null;if(unsub){unsub();unsub=null}V[v]();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
